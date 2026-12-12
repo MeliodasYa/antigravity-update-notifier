@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-update-notifier",
+  "displayName": "Antigravity Update Notifier",
+  "version": "1.0.0",
+  "description": "当 Antigravity 客户端更新后，自动在 Windows 右下角弹出可点击的更新提示框展示新版亮点，点击即可打开完整更新日志查看器；同时提供侧边栏与辅助面板 MCP App 随时查阅各版本更新。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "检查当前 Antigravity 版本并总结最新更新内容",
+    "在右下角弹出一次 Antigravity 更新提示框预览",
+    "打开 Antigravity 更新日志面板查看各版本改进与修复"
+  ]
+}

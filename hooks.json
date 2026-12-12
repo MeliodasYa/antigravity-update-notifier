@@ -1,0 +1,11 @@
+{
+  "antigravity-update-check": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -X utf8 -u scripts/session_start_hook.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
