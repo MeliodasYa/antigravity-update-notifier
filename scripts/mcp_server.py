@@ -28,7 +28,7 @@ UI_HTML_PATH = PLUGIN_ROOT / "ui" / "dist" / "app.html"
 
 APP_RESOURCE = {
     "uri": APP_URI,
-    "name": "Antigravity 更新日志",
+    "name": "Antigravity Update Notifier",
     "description": "查看 Antigravity 本机版本、官网更新日志、触发右下角提醒预览并管理偏好设置。",
     "mimeType": "text/html;profile=mcp-app",
     "_meta": {"ui": {"prefersBorder": False}},
@@ -37,7 +37,7 @@ APP_RESOURCE = {
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "agupdate_open_panel",
-        "title": "Antigravity 更新日志",
+        "title": "Antigravity Update Notifier",
         "description": (
             "打开 Antigravity 更新日志交互面板（支持侧边辅助面板与全屏视图）。"
             "可查看本机安装版本、各产品线最新与历史更新内容、测试右下角提示框、打开独立详情窗或修改通知偏好。"
@@ -46,8 +46,8 @@ TOOLS: list[dict[str, Any]] = [
             "ui": {"resourceUri": APP_URI},
             "com.google.antigravity/ui": {
                 "entrypoints": [
-                    {"type": "aux_pane", "title": "Antigravity 更新日志"},
-                    {"type": "global", "title": "Antigravity 更新日志"},
+                    {"type": "aux_pane", "title": "Antigravity Update Notifier"},
+                    {"type": "global", "title": "Antigravity Update Notifier"},
                 ]
             },
         },
