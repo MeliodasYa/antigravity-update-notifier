@@ -75,7 +75,10 @@ interface UiState {
   action_notice?: string;
 }
 
-const app = new App({ name: 'Antigravity 更新日志', version: '1.0.0' }, {});
+const app = new App({ name: 'Antigravity Update Notifier', version: '1.1.0' }, {});
+
+const ICON_SPARK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>`;
+const ICON_WRENCH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`;
 
 let uiState: UiState | null = null;
 let selectedProduct = 'Antigravity App';
@@ -239,16 +242,16 @@ function render(): void {
     <div class="shell">
       ${noticeText ? `<div class="notice">${esc(noticeText)}</div>` : ''}
 
-      <section class="card">
+      <section class="card hero-card">
         <div class="header-row">
           <div class="title-group">
-            <h1 class="app-title">Antigravity 更新提醒与日志</h1>
-            <span class="badge success">本机: v${esc(localVer)}</span>
-            ${uiState.state?.last_notified_version ? `<span class="badge info">已提醒: v${esc(uiState.state.last_notified_version)}</span>` : ''}
+            <h1 class="app-title">Antigravity Update Notifier</h1>
+            <span class="badge success tabular-nums">本机: v${esc(localVer)}</span>
+            ${uiState.state?.last_notified_version ? `<span class="badge info tabular-nums">已提醒: v${esc(uiState.state.last_notified_version)}</span>` : ''}
           </div>
-          <span class="badge">${uiState.changelog_meta?.stale ? '缓存(离线)' : '官方日志已同步'}</span>
+          <span class="badge">${uiState.changelog_meta?.stale ? '缓存 (离线)' : '官方日志已同步'}</span>
         </div>
-        <div class="sub-meta">
+        <div class="sub-meta tabular-nums">
           检测路径: ${esc(uiState.local?.exe_path || '')} · 最近检查: ${esc(uiState.state?.last_check_at || '刚刚')}
         </div>
         <div class="btn-row">
@@ -285,10 +288,10 @@ function render(): void {
 
         ${currentRel ? `
           <div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span class="badge info">${esc(selectedProduct)} v${esc(currentRel.version)}</span>
-              ${currentRel.date ? `<span class="badge">${esc(currentRel.date)}</span>` : ''}
-              <span class="badge success">${currentRel.improvement_count} 改进 · ${currentRel.fix_count} 修复</span>
+            <div class="release-meta-row">
+              <span class="badge info tabular-nums">${esc(selectedProduct)} v${esc(currentRel.version)}</span>
+              ${currentRel.date ? `<span class="badge tabular-nums">${esc(currentRel.date)}</span>` : ''}
+              <span class="badge success tabular-nums">${currentRel.improvement_count} 改进 · ${currentRel.fix_count} 修复</span>
               <span class="badge">${showZh ? (displayLang === 'bilingual' ? '中英对照' : '中文翻译') : 'EN 原文'}</span>
             </div>
             <h2 class="release-headline">${esc(displayHl)}</h2>
@@ -297,12 +300,12 @@ function render(): void {
             ${(displayLang === 'bilingual' && tr?.summary && currentRel.summary) ? `<div class="release-sub" style="margin-bottom:8px;">${esc(currentRel.summary)}</div>` : ''}
 
             ${impPairs.length ? `
-              <div class="list-heading">✨ 新功能与改进 (${impPairs.length})</div>
+              <div class="list-heading">${ICON_SPARK}<span>新功能与改进 (${impPairs.length})</span></div>
               <ul class="item-list">${renderListItems(impPairs)}</ul>
             ` : ''}
 
             ${fixPairs.length ? `
-              <div class="list-heading">🛠 问题修复 (${fixPairs.length})</div>
+              <div class="list-heading">${ICON_WRENCH}<span>问题修复 (${fixPairs.length})</span></div>
               <ul class="item-list">${renderListItems(fixPairs)}</ul>
             ` : ''}
 
@@ -351,10 +354,10 @@ function render(): void {
             ${history.slice(0, 8).map((h) => `
               <div class="history-item">
                 <div>
-                  <strong>${h.from_version ? `v${esc(h.from_version)} → ` : ''}v${esc(h.version)}</strong>
-                  <span style="color:var(--color-text-secondary);margin-left:6px;">${esc(h.headline || '')}</span>
+                  <strong class="tabular-nums">${h.from_version ? `v${esc(h.from_version)} → ` : ''}v${esc(h.version)}</strong>
+                  <span class="history-headline">${esc(h.headline || '')}</span>
                 </div>
-                <span class="badge">${esc((h.detected_at || '').slice(0, 16).replace('T', ' '))}</span>
+                <span class="badge tabular-nums">${esc((h.detected_at || '').slice(0, 16).replace('T', ' '))}</span>
               </div>
             `).join('')}
           </div>

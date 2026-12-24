@@ -1,8 +1,17 @@
 {
   "name": "antigravity-update-notifier",
   "displayName": "Antigravity Update Notifier",
-  "version": "1.0.0",
-  "description": "当 Antigravity 客户端更新后，自动在 Windows 右下角弹出可点击的更新提示框展示新版亮点，点击即可打开完整更新日志查看器；同时提供侧边栏与辅助面板 MCP App 随时查阅各版本更新。",
+  "version": "1.1.0",
+  "description": "当 Antigravity 客户端更新后，自动在 Windows 右下角弹出 Apple HIG 风格的可点击更新提示框展示新版亮点，点击即可打开离线独立更新日志查看器；同时提供侧边栏与辅助面板 MCP App 随时查阅与翻译各版本更新。",
+  "author": {
+    "name": "MeliodasYa",
+    "url": "https://github.com/MeliodasYa"
+  },
+  "homepage": "https://github.com/MeliodasYa/antigravity-update-notifier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MeliodasYa/antigravity-update-notifier.git"
+  },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "检查当前 Antigravity 版本并总结最新更新内容",

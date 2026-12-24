@@ -120,23 +120,23 @@ def show_toast_window(payload: dict[str, Any]) -> int:
         f"v{from_version} → v{version}" if (from_version and from_version != version) else f"v{version}"
     )
 
-    BG = "#141821"
-    CARD_BORDER = "#2B3445"
-    SURFACE = "#1B2230"
-    SURFACE_HOVER = "#222B3C"
-    TEXT_PRIMARY = "#F3F6FC"
-    TEXT_SECONDARY = "#B5C0D4"
-    TEXT_MUTED = "#7F8CA3"
-    ACCENT = "#4F8CFF"
-    ACCENT_HOVER = "#3B7BFF"
-    TRANS_BG = "#1E2D47"
-    TRANS_FG = "#93C5FD"
-    TRANS_ACTIVE_BG = "#12342A"
-    TRANS_ACTIVE_FG = "#34D399"
-    GREEN_BG = "#12342A"
-    GREEN_FG = "#34D399"
-    AMBER_BG = "#332611"
-    AMBER_FG = "#FBBF24"
+    BG = "#1C1C1E"
+    CARD_BORDER = "#38383A"
+    SURFACE = "#2C2C2E"
+    SURFACE_HOVER = "#3A3A3C"
+    TEXT_PRIMARY = "#F5F5F7"
+    TEXT_SECONDARY = "#C7C7CC"
+    TEXT_MUTED = "#8E8E93"
+    ACCENT = "#0A84FF"
+    ACCENT_HOVER = "#409CFF"
+    TRANS_BG = "#183354"
+    TRANS_FG = "#64B5FF"
+    TRANS_ACTIVE_BG = "#153B24"
+    TRANS_ACTIVE_FG = "#30D158"
+    GREEN_BG = "#153B24"
+    GREEN_FG = "#30D158"
+    AMBER_BG = "#3D2B12"
+    AMBER_FG = "#FF9F0A"
 
     root = tk.Tk()
     root.withdraw()
@@ -154,20 +154,17 @@ def show_toast_window(payload: dict[str, Any]) -> int:
     outer = tk.Frame(root, bg=BG, bd=0, highlightthickness=0)
     outer.pack(fill="both", expand=True, padx=s(1), pady=s(1))
 
-    # Top accent bar
-    tk.Frame(outer, bg=ACCENT, height=s(3)).pack(fill="x")
-
     # Header row
     header = tk.Frame(outer, bg=BG)
-    header.pack(fill="x", padx=s(16), pady=(s(12), s(8)))
+    header.pack(fill="x", padx=s(16), pady=(s(14), s(8)))
 
     title_wrap = tk.Frame(header, bg=BG)
     title_wrap.pack(side="left", fill="x", expand=True)
 
     tk.Label(
         title_wrap,
-        text="✦ Antigravity 已更新",
-        font=("Microsoft YaHei UI", 10, "bold"),
+        text="Antigravity 已更新",
+        font=("Segoe UI", 10, "bold"),
         fg=TEXT_PRIMARY,
         bg=BG,
         anchor="w",
@@ -196,7 +193,7 @@ def show_toast_window(payload: dict[str, Any]) -> int:
     close_btn.pack(side="right")
 
     # Clickable body frame
-    body = tk.Frame(outer, bg=SURFACE, cursor="hand2", highlightthickness=1, highlightbackground="#252E3F")
+    body = tk.Frame(outer, bg=SURFACE, cursor="hand2", highlightthickness=1, highlightbackground="#38383A")
     body.pack(fill="x", padx=s(14), pady=(0, s(10)))
 
     body_pad = tk.Frame(body, bg=SURFACE, cursor="hand2")
@@ -207,7 +204,7 @@ def show_toast_window(payload: dict[str, Any]) -> int:
     hl_lbl = tk.Label(
         body_pad,
         text="",
-        font=("Microsoft YaHei UI", 10, "bold"),
+        font=("Segoe UI", 10, "bold"),
         fg=TEXT_PRIMARY,
         bg=SURFACE,
         justify="left",
@@ -219,7 +216,7 @@ def show_toast_window(payload: dict[str, Any]) -> int:
 
     meta_parts: list[str] = []
     if imp_count or fix_count:
-        meta_parts.append(f"✨ {imp_count} 项改进  ·  🛠 {fix_count} 项修复")
+        meta_parts.append(f"{imp_count} 项改进  ·  {fix_count} 项修复")
     if date_str:
         meta_parts.append(date_str)
     meta_text = "  ·  ".join(meta_parts) if meta_parts else "点击查看此版本的详细更新说明"
@@ -326,10 +323,10 @@ def show_toast_window(payload: dict[str, Any]) -> int:
     dismiss_btn.pack(side="right")
 
     # Bottom auto-close progress bar
-    progress_track = tk.Frame(outer, bg="#1E2533", height=s(3))
+    progress_track = tk.Frame(outer, bg="#2C2C2E", height=s(2))
     progress_track.pack(fill="x", side="bottom")
-    progress_fill = tk.Frame(progress_track, bg=ACCENT, height=s(3), width=inner_w)
-    progress_fill.place(x=0, y=0, width=inner_w, height=s(3))
+    progress_fill = tk.Frame(progress_track, bg=ACCENT, height=s(2), width=inner_w)
+    progress_fill.place(x=0, y=0, width=inner_w, height=s(2))
 
     state: dict[str, Any] = {
         "closed": False,
